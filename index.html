@@ -469,7 +469,8 @@ kbd { font: 11px var(--mono); padding: 1px 6px; border-radius: 4px; border: 1px 
   .sweep, .pulse { display: none; }
   .marquee-track, .caret { animation: none; }
   .process li:is(:hover, :focus-within, .play) .ico-radar :is(.beam, .blip) { animation-iteration-count: 1; }
-  .process li:is(:hover, :focus-within, .play) .ico-plane .plane { animation: none; }
+  .process li:is(:hover, :focus-within, .play) .ico-plane .plane { animation: nudge .6s ease-out both; }
+  @keyframes nudge { 50% { transform: translate(4px, -4px); } }
   .strat[open] :is(.b-row, .b-row .a, .b-out) { animation: none; }
 }
 </style>
