@@ -270,5 +270,6 @@ p { margin: 0; text-wrap: pretty; }
   html { scroll-behavior: auto; }
   .tilt { transform: none !important; }
   .intro { animation-name: introFade; }
+  .orb, .orb-1, .orb-2, .orb-3, .live-dot { animation: none; }
   @keyframes introFade { from { opacity: 0; } }
 }

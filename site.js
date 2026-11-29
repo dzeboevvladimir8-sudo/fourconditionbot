@@ -115,8 +115,8 @@
     if (!('IntersectionObserver' in window)) { run(); return; }
     var timer = null;
     new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { if (!timer) { run(); timer = setInterval(run, 9000); } }
-      else if (timer) { clearInterval(timer); timer = null; }
+      if (es[0].isIntersecting) { if (!timer) { run(); timer = reduce ? true : setInterval(run, 9000); } }
+      else if (timer && !reduce) { clearInterval(timer); timer = null; }
     }).observe(box);
   });
 
