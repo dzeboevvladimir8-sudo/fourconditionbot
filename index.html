@@ -480,6 +480,7 @@ kbd { font: 11px var(--mono); padding: 1px 6px; border-radius: 4px; border: 1px 
 .bubble.alert { font: 14px/1.55 var(--sans); }
 .bubble.alert b { font-weight: 600; }
 .bubble-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.bubble-btns.two { grid-template-columns: repeat(2, 1fr); }
 .bubble-btns span { text-align: center; font-size: 13px; padding: 7px 4px; border-radius: 10px; background: rgba(244, 236, 220, .08); color: var(--cream-2); }
 </style>
 </head>
@@ -657,7 +658,7 @@ kbd { font: 11px var(--mono); padding: 1px 6px; border-radius: 4px; border: 1px 
         <div class="tile-copy">
           <div class="tile-head"><span class="tile-label"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Notify</span><span class="tag">Real format</span></div>
           <h3 style="margin-top:16px">One clear message in Telegram</h3>
-          <p>The price, where to get out, how much to put in, and why, in plain words. Tap Details for the full numbers.</p>
+          <p>The price, where to get out, how much to put in, and why, in plain words. Tap I bought and you get one message when it's time to sell. Skip it and you never hear about it again.</p>
         </div>
         <div class="ui chat">
           <div class="chat-head"><span class="avatar"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="2" fill="#f4ecdc"/><rect x="18" y="3" width="11" height="11" rx="2" fill="#f4ecdc"/><rect x="3" y="18" width="11" height="11" rx="2" fill="#f4ecdc"/><rect x="18" y="18" width="11" height="11" rx="2" fill="#f26b5b"/></svg></span><div><strong>FourConditionBot</strong><small>bot</small></div></div>
@@ -670,6 +671,7 @@ kbd { font: 11px var(--mono); padding: 1px 6px; border-radius: 4px; border: 1px 
             <time>14:30</time>
           </div>
           <div class="bubble-btns" aria-label="Buttons under the alert"><span>Details</span><span>Chart</span><span>Mute today</span></div>
+          <div class="bubble-btns two"><span>I bought</span><span>Skip</span></div>
         </div>
       </article>
 
