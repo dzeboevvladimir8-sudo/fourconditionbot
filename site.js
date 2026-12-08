@@ -191,7 +191,7 @@
       }
       var s = Math.floor(left / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
       var t = (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60);
-      out.textContent = pill ? 'Paid plans open in ' + t : 'Paid plans open in ' + t + ' (17:30 Istanbul time).';
+      out.textContent = pill ? 'Paid plans open in ' + t : 'Paid plans open in ' + t + ' (18:05 Istanbul time).';
     });
     if (!live) setTimeout(tick, 1000 - Date.now() % 1000);
   }
