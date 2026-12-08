@@ -171,3 +171,29 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
 })();
+
+/* Launch countdown: any element with data-launch="<ISO time>" shows the time left, then flips to "open now" */
+(function () {
+  var els = document.querySelectorAll('[data-launch]');
+  if (!els.length) return;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var live = false;
+    els.forEach(function (el) {
+      var left = Date.parse(el.getAttribute('data-launch')) - Date.now();
+      var out = el.querySelector('[data-launch-text]');
+      if (!out) return;
+      var pill = el.classList.contains('pill');
+      if (left <= 0) {
+        live = true;
+        out.textContent = pill ? 'Open now: send /upgrade in the bot' : 'Paid plans are open now. Send /upgrade in the bot.';
+        return;
+      }
+      var s = Math.floor(left / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+      var t = (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60);
+      out.textContent = pill ? 'Paid plans open in ' + t : 'Paid plans open in ' + t + ' (17:30 Istanbul time).';
+    });
+    if (!live) setTimeout(tick, 1000 - Date.now() % 1000);
+  }
+  tick();
+})();
