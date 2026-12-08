@@ -29,7 +29,7 @@
 .step { max-width: 520px; margin: 0 auto 56px; padding: 24px; border-radius: 16px; }
 .step.done { border-color: rgba(143, 209, 171, .5); box-shadow: var(--glass-shadow), 0 0 40px -10px rgba(143, 209, 171, .4); }
 .launch-note { margin-top: 12px; color: var(--coral, #f26b5b); font-weight: 600; font-variant-numeric: tabular-nums; }
-.step label { display: block; font-weight: 600; margin-bottom: 4px; }
+.step label, .step .step-title { display: block; font-weight: 600; margin-bottom: 4px; }
 .step .help { color: var(--cream-2); font-size: 14px; margin-bottom: 16px; }
 .field-row { display: flex; gap: 10px; }
 .field { flex: 1; display: flex; align-items: center; min-height: 44px; padding: 0 14px; background: rgba(11, 23, 36, .6); border: 1px solid var(--line-2); border-radius: 999px; transition: border-color .2s, box-shadow .2s; }
@@ -101,21 +101,13 @@
   <div class="head intro">
     <p class="eyebrow">Plans</p>
     <h1 class="grad">More markets. More control.</h1>
-    <p class="lede">Start free and upgrade when you need more. Cancel any time from the bot.</p>
-    <p class="launch-note" data-launch="2026-12-08T15:05:00Z"><span data-launch-text>Paid plans open today at 18:05 Istanbul time.</span></p>
+    <p class="lede">Start free and upgrade inside Telegram when you need more. Cancel any time in Telegram's settings.</p>
   </div>
 
-  <form class="step glass intro" style="--i:2" id="tg-form" novalidate>
-    <label for="tg-username">Step 1: your Telegram username</label>
-    <p class="help" id="tg-help">Your <strong>@username</strong>, not your display name. Find it in Telegram → Settings. We use it to link your payment to your account.</p>
-    <div class="field-row">
-      <div class="field" id="tg-field"><span aria-hidden="true">@</span>
-        <input id="tg-username" name="username" type="text" placeholder="your_username" required minlength="5" maxlength="32" pattern="[A-Za-z0-9_]{5,32}" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="tg-help tg-msg">
-      </div>
-      <button class="btn btn-outline" type="submit" id="tg-submit">Confirm</button>
-    </div>
-    <p class="msg" id="tg-msg" role="status" aria-live="polite"></p>
-  </form>
+  <div class="step glass intro" style="--i:2">
+    <p class="step-title">How paying works</p>
+    <p class="help">Plans are paid inside Telegram with <strong>Telegram Stars</strong>, bought in one tap with Apple Pay or Google Pay. Open the bot, send <code>/upgrade</code> and pick a plan. It renews every 30 days until you cancel in Telegram Settings &gt; My Stars, and you get a full refund within 7 days of your first payment.</p>
+  </div>
 
   <div class="plans" data-stagger="3">
     <div class="plan glass spot tilt" data-tilt="4">
@@ -134,7 +126,8 @@
 
     <div class="plan featured glass spot tilt" data-tilt="4">
       <div class="plan-name">Pro <em>Most popular</em></div>
-      <div class="price">$5<small> /mo</small></div>
+      <div class="price">250 &#11088;<small> /mo</small></div>
+      <p class="hint">About $5 a month</p>
       <p>For traders who look beyond US stocks.</p>
       <ul>
         <li>Everything in Free, including <a href="/#strategies">every strategy</a></li>
@@ -143,13 +136,13 @@
         <li>Signal history with <code>/history</code></li>
         <li>Weekly digest</li>
       </ul>
-      <button class="btn btn-coral" id="pro-btn" data-plan="pro" disabled>Upgrade to Pro</button>
-      <p class="hint" id="pro-hint">Enter your username above first</p>
+      <a class="btn btn-coral" href="https://t.me/FourConditionBot?start=upgrade" target="_blank" rel="noopener">Subscribe in Telegram</a>
     </div>
 
     <div class="plan glass spot tilt" data-tilt="4">
       <div class="plan-name">Elite</div>
-      <div class="price">$10<small> /mo</small></div>
+      <div class="price">500 &#11088;<small> /mo</small></div>
+      <p class="hint">About $10 a month</p>
       <p>Everything, with the limits lifted.</p>
       <ul>
         <li>Everything in Pro</li>
@@ -161,8 +154,7 @@
         <li>Direct support from Vladimir</li>
         <li>Early access to new features</li>
       </ul>
-      <button class="btn btn-coral" id="elite-btn" data-plan="elite" disabled>Upgrade to Elite</button>
-      <p class="hint" id="elite-hint">Enter your username above first</p>
+      <a class="btn btn-coral" href="https://t.me/FourConditionBot?start=upgrade" target="_blank" rel="noopener">Subscribe in Telegram</a>
     </div>
   </div>
 </main>
@@ -206,49 +198,5 @@
 </div>
 
 <script src="/site.js" defer></script>
-<script>
-(function () {
-  // Replace with the real Lemon Squeezy checkout URLs once the store is approved.
-  var CHECKOUT_URLS = {
-    pro:   'https://fourconditionbot.lemonsqueezy.com/checkout/buy/REPLACE_PRO_ID',
-    elite: 'https://fourconditionbot.lemonsqueezy.com/checkout/buy/REPLACE_ELITE_ID'
-  };
-  var VALID = /^[A-Za-z0-9_]{5,32}$/;
-  var form = document.getElementById('tg-form'), input = document.getElementById('tg-username');
-  var field = document.getElementById('tg-field'), msg = document.getElementById('tg-msg');
-  var username = null;
-
-  function error(text) {
-    msg.textContent = text; msg.className = 'msg error';
-    field.classList.add('invalid'); input.setAttribute('aria-invalid', 'true'); input.focus();
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = input.value.trim().replace(/^@/, '');
-    if (!v) return error('Enter your Telegram username.');
-    if (!VALID.test(v)) return error('Usernames are 5–32 characters: letters, numbers and underscores only.');
-    username = v;
-    field.classList.remove('invalid'); input.removeAttribute('aria-invalid');
-    form.classList.add('done');
-    msg.textContent = 'Linked to @' + v + '. Choose a plan below.'; msg.className = 'msg ok';
-    ['pro', 'elite'].forEach(function (p) {
-      document.getElementById(p + '-btn').disabled = false;
-      document.getElementById(p + '-hint').hidden = true;
-    });
-  });
-  input.addEventListener('input', function () { if (field.classList.contains('invalid')) { field.classList.remove('invalid'); msg.textContent = ''; } });
-
-  document.querySelectorAll('[data-plan]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (!username) return;
-      var url = new URL(CHECKOUT_URLS[btn.getAttribute('data-plan')]);
-      url.searchParams.set('checkout[custom][telegram_username]', username);
-      url.searchParams.set('checkout[custom][plan]', btn.getAttribute('data-plan'));
-      window.location.href = url.toString();
-    });
-  });
-})();
-</script>
 </body>
 </html>
