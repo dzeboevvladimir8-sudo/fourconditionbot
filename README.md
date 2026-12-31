@@ -5,7 +5,7 @@ Static site for [fourcondition.app](https://fourcondition.app/) (GitHub Pages). 
 - `style.css` — shared design system (brand tokens: navy `#0b1724`, cream `#f4ecdc`, coral `#f26b5b`; Geist / Geist Mono; buttons, panels, nav, footer, doc pages).
 - `site.js` — cookie consent + Plausible, sticky nav and mobile menu, one-shot reveals, product micro-loops.
 - `index.html` — homepage. Monthly performance reports load from the bot API (`/articles`) and show an empty state until reports exist.
-- `upgrade/`, `success/` — plans and checkout flow (Lemon Squeezy URLs are placeholders until merchant approval).
+- `upgrade/`, `success/` — plans page and thank-you page (payments are Telegram Stars, inside the bot).
 - `terms/`, `privacy/`, `refunds/`, `risk/` — legal pages.
 - `og.png` — 1200×630 social image.
 
